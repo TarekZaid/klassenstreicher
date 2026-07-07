@@ -101,7 +101,7 @@ website-streicher/  ← Hauptverzeichnis (root)
 ## Namenskonvention (wichtig, bitte konsequent einhalten)
 
 - **Seitennamen im Singular**: `streicherklasse.html` (nicht `streicherklassen.html`),
-  `schueler.html` (nicht `schuelerseite.html`), `koop.html` (nicht `kooperationspartner.html`).
+  `schueler.html` (nicht `schuelerseite.html`), `koop.html` (nicht `koop.html`).
 - **Bilder pro Hauptseite**: `pics/<dateiname-ohne-endung>.jpg`, z. B. `verein.html` → `pics/verein.jpg`.
 - **Zitatbilder**: `zitate/zitat_<dateiname-ohne-endung>.jpg`, z. B. `zitate/zitat_methoden.jpg`.
   Der Ordner heißt weiterhin `zitate/` (Plural), nur die Dateien heißen `zitat_...` (Singular).
