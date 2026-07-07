@@ -7,44 +7,95 @@ Reines HTML/CSS, kein Build-Prozess, kein Framework, kein JavaScript nötig
 ## Ordnerstruktur
 
 ```
-website-streicher/
+website-streicher/  ← Hauptverzeichnis (root)
+│
+├── index.html  ← Startseite
+│
 ├── css/
-│   └── styles.css          ← einziges, gemeinsames Stylesheet für alle Seiten
-├── html/
-│   ├── index.html
-│   ├── verein.html
-│   ├── streicherklasse.html
-│   ├── methoden.html
-│   ├── service.html
-│   ├── schueler.html
-│   ├── termine.html
-│   ├── kontakt.html
-│   ├── koop.html
-│   ├── impressum.html      (folgt)
-│   ├── presse.html         (folgt)
-│   ├── veroeffentlichung.html (folgt)
-│   └── subs/                ← alle Unterseiten der Hauptseiten
-│       ├── satzung.html
-│       ├── aufnahmeantrag.html
-│       ├── streicherklasse_*.html (10 Schulseiten)
-│       ├── rolland_methode.html, organisation.html, paul_rolland.html,
-│       │   auswirkungen_von_streicherklassenunterricht.html, literatur.html,
-│       │   statements.html
-│       ├── weg_in_die_streicherklasse.html, instrument.html,
-│       │   ueben_unterstuetzen.html, motivation.html, musikalisch.html
-│       └── schueler_fuer_schueler.html, wissenswertes_streichinstrumente.html,
-│           wissenswertes_boegen.html, humorvolles.html, downloads.html
+│   └── styles.css
+│
 ├── logos/
-│   ├── logo.png             ← auf jeder Seite im Header
-│   └── instrument.jpg       ← auf jeder Seite im Header
+│   ├── logo.png
+│   └── instrument.jpg
+│
 ├── pics/
-│   ├── <seitenname>.jpg     ← ein Titelbild pro Hauptseite, gleicher Name wie die .html-Datei
-│   └── presse/              ← alle Bilder, die auf presse.html/public.html verlinkt werden
-│       └── <original-dateiname>.jpg / .JPG / .TIF
+│   ├── verein.jpg
+│   ├── streicherklasse.jpg
+│   ├── methoden.jpg
+│   ├── service.jpg
+│   ├── schueler.jpg
+│   ├── termine.jpg
+│   ├── kontakt.jpg
+│   ├── koop.jpg
+│   ├── impressum.jpg
+│   ├── presse.jpg
+│   ├── public.jpg
+│   ├── presse/ ← Unterordner für Presseartikel
+│   └── inhaltliche Bilder/ ← Unterordner für Seiten-Bilder
+│       └── ... (viele Bilder)
+│
+├── zitate/
+│   └── zitat_verein.jpg
+│   └── zitat_streicherklasse.jpg
+│   └── zitat_methoden.jpg
+│   └── zitat_service.jpg
+│   └── zitat_schueler.jpg
+│   └── ...
+│
 ├── downloads/
-│   └── <original-dateiname>.pdf   ← alle PDFs, verlinkt von presse.html und public.html
-└── zitate/
-    └── zitat_<seitenname>.jpg  ← ein Zitatbild pro Hauptseite (Singular "zitat_", nicht "zitate_")
+│   └── ... (PDFs)
+│
+└── html/
+    ├── verein.html
+    ├── streicherklasse.html
+    ├── methoden.html
+    ├── service.html
+    ├── schueler.html
+    ├── termine.html
+    ├── kontakt.html
+    ├── koop.html
+    ├── impressum.html
+    ├── presse.html
+    ├── public.html
+    │
+    └── subs/
+        ├── verein/
+        │   ├── satzung.html
+        │   └── antrag.html
+        │
+        ├── streicherklassen/
+        │   ├── jenaplan_weimar.html
+        │   ├── falkschule_weimar.html
+        │   ├── apolda.html
+        │   ├── wernigerode.html
+        │   ├── suhl.html
+        │   ├── soemmerda.html
+        │   ├── gotha.html
+        │   ├── fambach.html
+        │   ├── nordhausen.html
+        │   └── albertschweitzer.html
+        │
+        ├── methoden/
+        │   ├── rolland_methode.html
+        │   ├── orga.html
+        │   ├── rolland.html
+        │   ├── auswirkungen.html
+        │   ├── literatur.html
+        │   └── statements.html
+        │
+        ├── service/
+        │   ├── wegweiser.html
+        │   ├── instrument.html
+        │   ├── ueben.html
+        │   ├── motivation.html
+        │   └── musikalisch.html
+        │
+        └── schueler/
+            ├── schueler_fuer_schueler.html
+            ├── streichinstrumente.html
+            ├── boegen.html
+            ├── humor.html
+            └── downloads.html
 ```
 
 ## Namenskonvention (wichtig, bitte konsequent einhalten)
@@ -75,27 +126,31 @@ Jede Hauptseite folgt exakt diesem Grundgerüst:
   <div class="header">
     <div class="wherebox">Seitenname</div>
     <div class="logos">
-      <img src="../pics/<seite>.jpg" alt="Titelbild ..." />
-      <img src="../logos/logo.png" alt="Klasse(n)Streicher Logo" />
-      <img src="../logos/instrument.jpg" alt="Streichinstrument" />
+      <img src="../../pics/<seite>.jpg" alt="Titelbild ..." />
+      <img src="../../logos/logo.png" alt="Klasse(n)Streicher Logo" />
+      <img src="../../logos/instrument.jpg" alt="Streichinstrument" />
     </div>
   </div>
 
   <input type="checkbox" id="nav-toggle" class="nav-toggle" />
   <label for="nav-toggle" class="nav-toggle-label">Menü ☰</label>
 
-  <nav class="menue"> ... 6 Hauptmenüpunkte ... </nav>
+  <nav class="menue">... 6 Hauptmenüpunkte ...</nav>
 
   <div class="main_container">
-    <nav class="submenue"> ... optional, nur wenn Unterseiten existieren ... </nav>
+    <nav class="submenue">
+      ... optional, nur wenn Unterseiten existieren ...
+    </nav>
 
     <div class="content_row">
-      <div class="Zitatebox"><img src="../zitate/zitat_<seite>.jpg" alt="Zitat" /></div>
-      <div class="textbox"> ... Seiteninhalt ... </div>
+      <div class="Zitatebox">
+        <img src="../../zitate/zitat_<seite>.jpg" alt="Zitat" />
+      </div>
+      <div class="textbox">... Seiteninhalt ...</div>
     </div>
   </div>
 
-  <footer class="footer"> ... 6 Footer-Links ... </footer>
+  <footer class="footer">... 6 Footer-Links ...</footer>
 </div>
 ```
 
