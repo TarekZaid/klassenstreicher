@@ -1,0 +1,363 @@
+/* =========================================================
+   styles.css – gemeinsames Stylesheet für alle Seiten von
+   Klasse(n)Streicher e.V.
+   Einbinden mit: <link rel="stylesheet" href="../css/styles.css">
+   ========================================================= */
+
+:root {
+  --color-bg: #cccc99;
+  --color-text: #1a1a1a;
+  --color-accent: #6b6b3a;
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 80%;
+}
+
+.image-left {
+		float: left;
+		margin-right: 15px;
+}
+
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+
+/* ---------- layout wrapper ---------- */
+/* Alle Bereiche der Seite behalten die gleiche Hintergrundfarbe,
+   damit kein weißer Kasten mehr entsteht */
+.main_content,
+.header,
+.main_container,
+.menue,
+.footer {
+  background-color: var(--color-bg);
+}
+
+.main_content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.wherebox {
+  font-weight: bold;
+  font-size: 2.2rem;
+  color: var(--color-accent);
+}
+
+.header .logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.header .logos img {
+  width: auto;
+  max-height: 150px;
+}
+
+/* ---------- navigation ---------- */
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: bold;
+  text-align: right;
+}
+
+.menue,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.menue a,
+.footer a {
+  color: #fff;
+  background-color: var(--color-accent);
+  flex: 1 1 150px;
+  max-width: 200px;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+  font-weight: bold;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  transition: background-color 0.2s ease;
+}
+
+.menue a:hover,
+.footer a:hover,
+.menue a:focus,
+.footer a:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Unternavigation (z.B. Verein, Streicherklassen, Methoden) ---------- */
+.submenue {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem 0;
+}
+
+.submenue a {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 4px;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.submenue a:hover,
+.submenue a:focus {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+/* ---------- Hauptinhalt: Zitat links neben dem Text ---------- */
+.main_container {
+  padding: 1rem 1.5rem;
+}
+
+.content_row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.Zitatebox {
+  flex: 0 0 250px;
+}
+
+.Zitatebox img {
+  width: 100%;
+  max-width: 250px;
+}
+
+.textbox {
+  flex: 1 1 0;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.textbox p {
+  margin: 0 0 1rem 0;
+}
+
+.textbox ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.25rem;
+}
+
+.textbox li {
+  margin-bottom: 0.4rem;
+}
+
+.textbox a {
+  text-decoration: underline;
+}
+
+.textbox a:hover,
+.textbox a:focus {
+  color: var(--color-accent);
+}
+
+/* ---------- Terminliste ---------- */
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.event {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(107, 107, 58, 0.35);
+}
+
+.event:last-child {
+  border-bottom: none;
+}
+
+.event-audience {
+  margin: 0 0 0.35rem 0;
+  font-weight: bold;
+  color: var(--color-accent);
+}
+
+.event-details {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------- Presse- / Downloadlisten (presse.html, public.html) ---------- */
+.press-list,
+.download-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.press-item {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(107, 107, 58, 0.35);
+}
+
+.press-item:last-child {
+  border-bottom: none;
+}
+
+.press-title {
+  margin: 0 0 0.3rem 0;
+  font-weight: bold;
+}
+
+.press-meta {
+  margin: 0 0 0.3rem 0;
+  color: var(--color-text);
+}
+
+.press-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.press-links a,
+.download-list a {
+  text-decoration: underline;
+}
+
+.press-links a:hover,
+.download-list a:hover {
+  color: var(--color-accent);
+}
+
+.download-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.download-list li {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(107, 107, 58, 0.35);
+}
+
+.download-list li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- responsive Breakpoints ---------- */
+@media (max-width: 900px) {
+  .header .logos img {
+    max-height: 100px;
+  }
+
+  .wherebox {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .nav-toggle-label {
+    display: block;
+  }
+
+  .menue,
+  .footer {
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-toggle:checked ~ .menue,
+  .nav-toggle:checked ~ .footer {
+    max-height: 600px;
+  }
+
+  .menue a,
+  .footer a {
+    max-width: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  /* Zitat und Text wieder untereinander statt nebeneinander */
+  .content_row {
+    flex-direction: column;
+  }
+
+  .Zitatebox {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  .main_container {
+    padding: 0.75rem;
+  }
+
+  .wherebox {
+    font-size: 1.5rem;
+  }
+}
